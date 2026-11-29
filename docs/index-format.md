@@ -145,8 +145,7 @@ quake1/
 
 The game data is never in a package, so an update does not bring it again. The game says where
 it reads it with `data=` in its `game.ini` (mx OS's `docs/mx-os.md`, Packaging), e.g.
-`data=../DATA/quake` and `args=-basedir {data}`: `<device>/PS2MAX/DATA/quake/`, which Quake and
-QuakeSpasm share. The store never writes or removes there for a program; the user puts the
+`data=../DATA/quake` and `args=-basedir {data}`: `<device>/PS2MAX/DATA/quake/`. The store never writes or removes there for a program; the user puts the
 data there (`needs_text` says what), or the store's data entry does (below), and what the game
 writes goes next to its ELF.
 
@@ -174,7 +173,7 @@ names) shows it as a version of its data (above): Quake 3 GL and Quake 3 PS2, wh
 [quake-shareware]
 title=Quake shareware episode
 kind=data
-for=quake1,quakespasm
+for=quake1
 data=../DATA/quake
 take=resource.1/ID1/PAK0.PAK id1/pak0.pak,resource.1/SLICNSE.TXT id1/slicnse.txt
 needs=id1/pak0.pak
