@@ -214,10 +214,13 @@ such and replaced only after the user confirms.
 
 ## mx OS itself (`kind=system`)
 
+mx OS's own programs (an id that starts with `mx`) go to a folder in capitals (`MXSHELL/`,
+`MXSTORE/`), as on the USB release's stick; the package's paths stay `<id>/`.
+
 Four entries: `mxboot` (MXBOOT), `mxos` (MXKERNEL, its IOP modules and the host link's
 service), `mxshell` (MXSHELL), `mxstore` (MXSTORE). `mxshell` and `mxstore` are programs as any
-other: a package of `<id>/`, installed to `<device>/PS2MAX/mxshell/` (`section=system`, so not on
-the shelf; the kernel starts it as the shell) and `<device>/PS2MAX/mxstore/` (`section=apps`, a
+other: a package of `<id>/`, installed to `<device>/PS2MAX/MXSHELL/` (`section=system`, so not on
+the shelf; the kernel starts it as the shell) and `<device>/PS2MAX/MXSTORE/` (`section=apps`, a
 tile). `mxboot` and `mxos` start the console and stay on the memory card in slot 1: their
 packages are zips of files at their places there (`MXOS/MXKERNEL.ELF`, `MXOS/mxsock.irx`,
 `MXBOOT/MXBOOT.ELF`), and the store writes those only there, only `mc0:`. More keys:
