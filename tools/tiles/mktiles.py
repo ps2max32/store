@@ -5,8 +5,8 @@ reflection).
 
   mktiles.py [id ...]
 
-Writes catalog/<id>/cover.png (512 x 722) for files, media, mxboot, mxos,
-mxshell, mxstore, daedalus and njemu (or the ids given): each tile is an SVG
+Writes catalog/<id>/cover.png (512 x 722) for mxboot, mxos, mxshell, daedalus
+and njemu (or the ids given; files, media and mxstore have glyphs too): each tile is an SVG
 drawn by this script, made into a picture by a headless Chrome or Chromium
 (google-chrome, chromium or $CHROME). The fonts are Inter Tight and Saira
 Extra Condensed from Google Fonts, so it needs the network.
@@ -104,7 +104,9 @@ PAGE = '''<!doctype html><meta charset=utf-8>
 
 
 def main():
-    ids = sys.argv[1:] or list(G) + ["daedalus", "njemu"]
+    # the catalogue's (files, media and mxstore are pages of the shell now: their glyphs stay for it)
+    ids = sys.argv[1:] or [i for i in list(G) + ["daedalus", "njemu"]
+                           if os.path.isdir(os.path.join(HERE, "..", "..", "catalog", i))]
     chrome = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         sys.exit("mktiles: no Chrome or Chromium (set CHROME)")

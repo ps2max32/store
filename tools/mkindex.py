@@ -41,7 +41,7 @@ SHELL_KEYS = ("title", "section", "type", "year", "description", "order")
 KEYS = SHELL_KEYS + ("kind", "developer", "players", "kernel", "needs", "needs_text", "license",
                      "update", "for", "take")
 UPDATES = ("kernel", "boot")
-# what the shell reads of a game.ini (its buffer, 768 bytes) less elf=, args=, saves=
+# what the shell reads of a game.ini (its buffer, 768 bytes) less elf=, args=
 SHELL_INI = 640
 
 

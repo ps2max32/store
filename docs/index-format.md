@@ -1,10 +1,10 @@
 # The store's index
 
-The store of mx OS, MXSTORE (an app beside MXSHELL2: a tile in its Apps section), shows
-the programs made with ps2max, installs them and keeps them up to date: the games and
-emulators, and mx OS itself (MXBOOT, MXKERNEL with its IOP modules, MXSHELL, and MXSTORE).
-Only MXBOOT and MXKERNEL live on the memory card; everything else, MXSHELL and MXSTORE too, is
-a program in `<device>/PS2MAX/<id>/` like any game.
+The store of mx OS is part of MXSHELL: its programs are on the shelves after the installed
+ones, and the shell's downloader (a process beside it) installs them and keeps them up to date:
+the games and emulators, and mx OS itself (MXBOOT, MXKERNEL with its IOP modules, MXSHELL).
+Only MXBOOT and MXKERNEL live on the memory card; everything else, MXSHELL too, is a program
+in `<device>/PS2MAX/<id>/` like any game.
 Everything it needs is on GitHub:
 
 - **the catalogue**: one site on GitHub Pages, made by this repository's CI: the index,
@@ -91,7 +91,7 @@ shows them. Its keys:
 | Key | | |
 |---|---|---|
 The shell's keys (`apps/mxshell` `src/games.c`; together at most 640 bytes, so that they and
-`elf=`, `args=`, `saves=` fit the 768 bytes an older shell reads):
+`elf=`, `args=` fit the 768 bytes an older shell reads):
 
 | Key | | |
 |---|---|---|
@@ -114,7 +114,7 @@ The store's keys:
 | `installed` | | bytes on the device after unpacking: the store checks the free space |
 | `kernel` | | the lowest kernel version it runs on; an older kernel shows it greyed out, "needs a newer system" |
 | `data` | | the game's data directory, from `data=` of its package's `game.ini` (mkindex takes it from there: the game names it): below `PS2MAX/<id>/`, or `../DATA/<name>`, which games share |
-| `needs`, `needs_text` | | the game data it needs (`,` between them, `\|` between files that do instead of each other: `baseq3/pak0.pk3\|demoq3/pak0.pk3`; relative to the data directory, `data=`; without it `PS2MAX/<id>/`). Missing ones are shown with `needs_text`, and with the store's data entry for the game when there is one; installing is allowed, starting waits until they are there |
+| `needs`, `needs_text` | | the game data it needs (`,` between them, `\|` between files that do instead of each other: `baseq3/pak0.pk3\|demoq3/pak0.pk3`; relative to the data directory, `data=`; without it `PS2MAX/<id>/`). Missing ones are shown with `needs_text`, and with the store's data entry for the game when there is one; installing the game also installs that data entry (its first version that one brings: the demo) when they are not there, so that it plays at once |
 | `cover`, `hero`, `shots`, `trailer` | | pictures: a path below `base`, a space, its SHA-256; `shots` several, `,` between them |
 | `source`, `license` | | the project and its licence, shown on its page |
 
@@ -123,7 +123,7 @@ The store's keys:
 What the store shows and what the shell shows after an install are one file: the catalogue's
 `catalog/<id>/game.ini`, which is the index's section. An install writes the program's
 `game.ini` as that section: first its shell keys and `cover_hd=coverhd.t8`, then the keys of
-the package's own `game.ini` that belong to the program (`elf`, `args`, `saves`, `data`, `setup`, `setup_args`, `versions`), then the
+the package's own `game.ini` that belong to the program (`elf`, `args`, `data`, `setup`, `setup_args`, `versions`), then the
 store's keys (with `version`; without `url`, `size`, `sha256` and the pictures' lines); and the
 cover (`coverhd.t8`) over the package's. The shell reads the first 2 KiB of a `game.ini`.
 A program changes its look in the catalogue, not in its package; the shell may show any of the
@@ -213,14 +213,13 @@ such and replaced only after the user confirms.
 
 ## mx OS itself (`kind=system`)
 
-mx OS's own programs (an id that starts with `mx`) go to a folder in capitals (`MXSHELL/`,
-`MXSTORE/`), as on the USB release's stick; the package's paths stay `<id>/`.
+mx OS's own programs (an id that starts with `mx`) go to a folder in capitals (`MXSHELL/`),
+as on the USB release's stick; the package's paths stay `<id>/`.
 
-Four entries: `mxboot` (MXBOOT), `mxos` (MXKERNEL, its IOP modules and the host link's
-service), `mxshell` (MXSHELL), `mxstore` (MXSTORE). `mxshell` and `mxstore` are programs as any
-other: a package of `<id>/`, installed to `<device>/PS2MAX/MXSHELL/` (`section=system`, so not on
-the shelf; the kernel starts it as the shell) and `<device>/PS2MAX/MXSTORE/` (`section=apps`, a
-tile). `mxboot` and `mxos` start the console and stay on the memory card in slot 1: their
+Three entries: `mxboot` (MXBOOT), `mxos` (MXKERNEL, its IOP modules and the host link's
+service), `mxshell` (MXSHELL). `mxshell` is a program as any other: a package of `<id>/`,
+installed to `<device>/PS2MAX/MXSHELL/` (`section=system`, so not on the shelf; the kernel
+starts it as the shell). `mxboot` and `mxos` start the console and stay on the memory card in slot 1: their
 packages are zips of files at their places there (`MXOS/MXKERNEL.ELF`, `MXOS/mxsock.irx`,
 `MXBOOT/MXBOOT.ELF`), and the store writes those only there, only `mc0:`. More keys:
 
@@ -230,18 +229,18 @@ packages are zips of files at their places there (`MXOS/MXKERNEL.ELF`, `MXOS/mxs
 | `kernel` | | the kernel version it needs; `mxos` gives the version it brings as `provides=` |
 | `provides` | `mxos` | the kernel version of this package |
 
-They are shown in the store's own System row and in Updates, not on the shelf. The store
-installs `mxshell` and `mxstore` now; `mxboot` and `mxos` need mx OS changes first (a rename
+They are shown in the shell's Settings > System, not on the shelf. The store installs
+`mxshell` now; `mxboot` and `mxos` need mx OS changes first (a rename
 on the memory card, and `mx_kernel_path`), and are installed from the PC until then. An update of
-several goes in this order: `mxos`, `mxshell`, `mxstore`, `mxboot`; an entry whose `kernel=` the
+several goes in this order: `mxos`, `mxshell`, `mxboot`; an entry whose `kernel=` the
 running kernel does not meet waits for `mxos`.
 
-- **without `update`** (MXSHELL, MXSTORE): as any program (below "The package"), replaced in
-  place; the new one runs from its next start (the shell: after the store asks for a restart
-  of the shell). A running program's pages come from its ELF (the VM reads them from it and
-  drops clean ones to read them again), so before MXSTORE writes its own it pins all of its
-  pages (`mx_vm_pin`, up to `.bss`) until it ends. Its package is released by
-  ps2max32/mxshell (`make package`: `mxstore-ps2max.zip`, on a tag `v*`). Which shell the kernel starts: `docs/mx-os.md`, "The shell".
+- **without `update`** (MXSHELL): as any program (below "The package"), replaced in place;
+  the new one runs from the shell's next start. A running program's pages come from its ELF
+  (the VM reads them from it and drops clean ones to read them again), so before its update
+  is written the shell and its downloader pin all of their pages (`mx_vm_pin`, up to `.bss`)
+  until they end. Its package is released by ps2max32/mxshell (`make package`:
+  `mxshell-ps2max.zip`, on a tag `v*`). Which shell the kernel starts: `docs/mx-os.md`, "The shell".
 - **`kernel`** (MXKERNEL and its modules, which belong together): the files go to `MXOS/NEW/`;
   mxboot's one-shot (`BOOTONCE.CFG`) starts `MXOS/NEW/MXKERNEL.ELF` at the next boot, which the
   store asks for ("restart to finish": the user resets). If that kernel comes up, the store

@@ -1,6 +1,6 @@
 # store
 
-The catalogue of MXSTORE, the store of mx OS on the PS2: which programs it offers, their
+The catalogue of the store of mx OS on the PS2 (part of MXSHELL): which programs it offers, their
 descriptions and art, and the site it reads, <https://ps2max32.github.io/store/> (also a web
 page with every project). The store app itself is part of MXSHELL2
 ([ps2max32/mxshell](https://github.com/ps2max32/mxshell), `store/`).
